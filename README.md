@@ -98,6 +98,20 @@ AUTHOR.md                   Author/contact details
 
 `Main` registers `ExampleListener` during enable. The listener contains an empty `PlayerJoinEvent` handler for your own behavior.
 
+## Add your first feature
+
+After replacing the package placeholders, open `listeners/ExampleListener.java` in your chosen package. Its `onPlayerJoin` method is an empty starting point. For a simple welcome message, replace the method body with:
+
+```java
+event.getPlayer().sendMessage("Welcome to the server!");
+```
+
+Keep the existing `@EventHandler` annotation and `PlayerJoinEvent` parameter. `Main.onEnable()` already registers this listener, so no second registration is needed for this change.
+
+For another listener, create a class implementing `Listener`, add the relevant annotated event methods, and register an instance from `Main.onEnable()` with the same pattern used for `ExampleListener`. Creating a Java file alone does not register its handlers.
+
+Build the plugin and install the new JAR using the steps above. On your development server, join with a player and look for the welcome message. A successful build alone does not confirm that an event handler runs on the server.
+
 ## Continuous integration
 
 [GitHub Actions](https://github.com/Zapotichnyi06/nukkit-plugin-template/actions/workflows/build.yml) builds the plugin on Java 21 for pushes to `main`, pull requests, and manual runs. The workflow uses the checked-in Gradle wrapper and publishes the resulting `build/libs/*.jar` files as a **plugin-jars** artifact retained for seven days.
