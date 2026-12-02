@@ -104,6 +104,8 @@ AUTHOR.md                   Author/contact details
 
 The workflow requires no repository secrets. It checks compilation and packaging; it does not start a Nukkit-MOT server. The starter currently contains no automated gameplay tests. Dependency repositories must be available, and `MOT-SNAPSHOT` can change upstream.
 
+Plugin resolution uses Maven Central directly and the Gradle Plugin Portal, as declared in `settings.gradle`. This also makes standard transitive plugin dependencies available without relying solely on the portal's Maven Central redirects.
+
 ## Troubleshooting
 
 | Problem | Check |
